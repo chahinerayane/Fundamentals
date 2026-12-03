@@ -113,4 +113,3 @@ A privileged EXEC password was configured on all switches to restrict access to 
 ## Lab Environment
 
 - Cisco Packet Tracer
-- Cisco IOS switch configurations
