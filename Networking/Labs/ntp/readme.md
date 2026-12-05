@@ -13,7 +13,7 @@ The objective was to synchronize the routers' clocks using a hierarchical NTP co
 
 ## Topology
 
-![NTP Authentication Topology](topology.png)
+![NTP Authentication Topology](images/topology.png)
 
 ## IP Addressing
 
