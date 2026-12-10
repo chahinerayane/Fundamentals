@@ -48,6 +48,7 @@ This directory contains single-topic hands-on labs covering core CCNA networking
 | DNS | [`dns/`](./dns/) | Hostname resolution and DNS server configuration |
 | NTP | [`ntp/`](./ntp/) | Network Time Protocol synchronization across network devices |
 | SNMP | [`snmp/`](./snmp/) | Simple Network Management Protocol monitoring and traps |
+| Syslog | [`syslog/`](./syslog/) | Centralized logging and severity levels |
 
 ## 5. Access Control & Device Security
 
@@ -55,4 +56,5 @@ This directory contains single-topic hands-on labs covering core CCNA networking
 | :--- | :--- | :--- |
 | Standard ACLs | [`standard_acl/`](./standard_acl/) | Source-based traffic filtering and VTY line restrictions |
 | Extended ACLs | [`extended_acl/`](./extended_acl/) | Protocol, port, source, and destination traffic filtering |
-| Basic Device Security | [`basic_device_security/`](./basic_device_security/) | Console/VTY passwords, SSH setup, banners, and port security |
+| Basic Device Security | [`basic_device_security/`](./basic_device_security/) | Console/VTY passwords, banners, and port security |
+| SSH Remote Management | [`ssh/`](./ssh/) | Secure remote switch management using SSHv2, local authentication, and standard ACLs |
