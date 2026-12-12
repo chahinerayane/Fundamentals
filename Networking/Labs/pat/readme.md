@@ -72,6 +72,8 @@ Both LANs reach a simulated Internet server (`8.8.8.8`) through **R2**, which ac
 ### R1: PAT with a pool
 
 ```
+hostname R1
+!
 interface GigabitEthernet0/0
  ip address 192.168.1.254 255.255.255.0
  ip nat inside
@@ -97,6 +99,8 @@ ip route 0.0.0.0 0.0.0.0 203.0.113.2
 ### Router4: PAT with the outside interface
 
 ```
+hostname Router4
+!
 interface GigabitEthernet0/0
  ip address 192.168.2.254 255.255.255.0
  ip nat inside
@@ -118,6 +122,8 @@ ip route 0.0.0.0 0.0.0.0 203.0.114.2
 ### R2: ISP / Internet router (no NAT)
 
 ```
+hostname R2
+!
 interface GigabitEthernet0/0
  ip address 203.0.113.2 255.255.255.252
  no shutdown
@@ -130,11 +136,11 @@ interface GigabitEthernet0/2
  ip address 203.0.114.2 255.255.255.252
  no shutdown
 !
-ip route 0.0.0.0 0.0.0.0 203.0.113.1
-ip route 0.0.0.0 0.0.0.0 203.0.114.1
+! Return route to R1's NAT pool (the IT public addresses)
+ip route 100.0.0.0 255.255.255.0 203.0.113.1
 ```
 
-> See **Notes and Improvements** below for a more reliable routing setup on R2.
+R2 has no default routes. It only needs the pool route above, plus its directly connected networks: both `/30` links (including `203.0.114.0/30`, where Router4's public address `203.0.114.1` lives) and `8.8.8.0/8`. Using a specific route for the pool avoids replies being load-shared toward Router4 by two equal-cost defaults.
 
 ## Verification
 
@@ -200,21 +206,6 @@ clear ip nat translation *
 | **PAT (overload)** | Many private to 1 (or few) public, by port | 1 or a few | `... overload` |
 
 This lab uses **PAT in both forms**: pool + `overload` on R1, and `interface` + `overload` on Router4.
-
-## Notes and Improvements
-
-1. **Return traffic to the R1 pool (`100.0.0.0/24`).** R2 has no specific route for the pool. It only has two default routes (equal cost, so traffic can be load-shared). Replies to `100.0.0.x` might be sent toward Router4 instead of R1. For reliable results, give R2 explicit routes instead of the two defaults:
-   ```
-   no ip route 0.0.0.0 0.0.0.0 203.0.113.1
-   no ip route 0.0.0.0 0.0.0.0 203.0.114.1
-   ip route 100.0.0.0 255.255.255.0 203.0.113.1
-   ip route 203.0.114.0 255.255.255.252 203.0.114.1   ! (already connected, shown for clarity)
-   ```
-   R2 only needs to reach the pool and the two `/30` links. The HR traffic returns to `203.0.114.1`, which is directly connected.
-2. **Pool netmask.** The pool `100.0.0.1 to 100.0.0.3` is defined with `255.255.255.0`. A `/30` mask (`255.255.255.252`) would better match the three-address range, though it works as configured.
-3. **Hostnames.** R1 and Router4 both use the default hostname `Router`. Set unique names (`hostname R1`, `hostname Router4`) to avoid confusion.
-4. **Pool exhaustion.** With `overload`, one pool address is enough for many hosts. The extra addresses are only used once the ports on the first address run out.
-5. **Save your work:** `copy running-config startup-config`.
 
 ## Files
 
