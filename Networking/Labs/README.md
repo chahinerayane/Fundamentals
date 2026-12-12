@@ -3,7 +3,7 @@
 This directory contains single-topic hands-on labs covering core CCNA networking concepts, switching, routing, network services, and basic device security.
 
 > **Looking for multi-device topologies and network attack/defense simulations?**  
-> Check out my **[GNS3 & Network Security Labs](https://github.com/chahinerayane)** repository for full enterprise GNS3 topologies, offensive security tests, and hardening configurations.
+> **COMMING SOON &#x231B;
 
 ---
 
