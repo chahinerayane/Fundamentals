@@ -226,10 +226,6 @@ This lab uses **PAT in both forms**: pool + `overload` on R1, and `interface` + 
 │   ├── pdu_pc0.png
 │   ├── pdu_pc1.png
 │   └── pdu_pc2.png
-├── configs/
-│   ├── R1_running-config.txt
-│   ├── R2_running-config.txt
-│   └── Router4_running-config.txt
 └── nat_overload.pkt
 ```
 
