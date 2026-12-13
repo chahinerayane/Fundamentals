@@ -15,7 +15,7 @@ The lab also covers:
 
 ## Topology
 
-![Voice VLAN Topology](topology.png)
+![Voice VLAN Topology](images/topology.png)
 
 ## Network Addressing
 
