@@ -10,7 +10,7 @@ The configuration uses Class Maps to identify different traffic types and a Poli
 
 ## Network Topology
 
-![QoS Lab Topology](topology.png)
+![QoS Lab Topology](images/topology.png)
 
 ## IP Addressing
 
