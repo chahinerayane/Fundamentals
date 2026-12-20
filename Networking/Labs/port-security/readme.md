@@ -18,7 +18,7 @@ The objective is to control which devices are allowed to connect to switch inter
 
 ## 2. Network Topology
 
-![Port Security Topology](topology.png)
+![Port Security Topology](images/topology.png)
 
 **Network:** `192.168.1.0/24`
 
