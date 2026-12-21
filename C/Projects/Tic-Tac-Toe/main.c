@@ -5,6 +5,7 @@
 #include <time.h>
 
 #define SIZE 3
+#define SIZE_PLACE 10
 
 bool check(char p[SIZE][SIZE]) {
 
@@ -26,6 +27,21 @@ bool check(char p[SIZE][SIZE]) {
     
     return false;
 
+}
+
+void choice_to_array(int choice, int  * r, int * c) {
+
+        // for friendly choice !
+        *r = 0;
+
+        while (choice > 3)
+        {
+            (*r)++;
+            choice -= 3;
+        }
+
+        *c = choice - 1;
+    
 }
 
 void print_xo(char p[SIZE][SIZE]) {
@@ -63,33 +79,30 @@ void comp(char nums[SIZE][SIZE], int * moves, char choice) {
 }
 
 void player(char nums[SIZE][SIZE], int * moves, char choice) {
-        int r,c;
-
+        
+        int r, c, placment;
         do
         {
-            printf("\n\nYou're turn X && Y : ");
-            if (scanf("%d %d", &r, &c) != 2)
+            printf("\n\nYour turn placement (1-9): ");
+            if (scanf("%d", &placment) != 1)
             {
                 while (getchar() != '\n');
                 printf("invalid input\n");
-                r = -1;
-                
-                
+                placment = 0;
             }
-            else if (r < 0 || r >= SIZE || c < 0 || c >= SIZE)
-            {
-                printf("Invalid row or colum\n");
-            }
+            else if (placment < 1 || placment >= SIZE_PLACE) {
+                printf("Invalid row or colum Enter 1 to 9.\n");
+            }else {
 
-            else if (nums[r][c] != ' ')
-            {
-                printf("Place already full retry !\n");
-            }
-            
-            
-            
+                while(getchar() != '\n');
+                choice_to_array(placment, &r, &c);
 
-        } while (r < 0 || r >= SIZE || c < 0 || c >= SIZE || nums[r][c] != ' ');
+                if (nums[r][c] != ' ') {
+                    printf("Place already full retry !\n");
+                }
+            }
+    
+        } while (placment < 1 || placment >= SIZE_PLACE || nums[r][c] != ' ');
 
         nums[r][c] = choice;
         print_xo(nums);
@@ -120,14 +133,10 @@ int main() {
         }   
     }
 
-
     } while (choice != 'X' && choice != 'O');
-
 
     char comp_sym = (choice == 'X') ? 'O' : 'X';
     char ply_sym = (choice == 'X') ? 'X' : 'O';
-    
-
     
     char nums[SIZE][SIZE] = {
         {' ', ' ', ' '},
@@ -168,8 +177,7 @@ int main() {
             }
         }
 
-        player_turn = !player_turn;
-             
+        player_turn = !player_turn;   
 
     }
 
