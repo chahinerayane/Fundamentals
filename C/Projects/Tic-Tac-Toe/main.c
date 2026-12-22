@@ -82,19 +82,23 @@ void player(char nums[SIZE][SIZE], int * moves, char choice) {
         
         int r, c, placment;
         do
-        {
+        {   
             printf("\n\nYour turn placement (1-9): ");
-            if (scanf("%d", &placment) != 1)
+            int valid = scanf("%d", &placment);
+
+            int eat;
+            while ((eat = getchar()) != '\n' && eat != EOF);
+
+            if (valid != 1)
             {
-                while (getchar() != '\n');
                 printf("invalid input\n");
                 placment = 0;
             }
             else if (placment < 1 || placment >= SIZE_PLACE) {
                 printf("Invalid row or colum Enter 1 to 9.\n");
-            }else {
+            }
+            else {
 
-                while(getchar() != '\n');
                 choice_to_array(placment, &r, &c);
 
                 if (nums[r][c] != ' ') {
@@ -120,14 +124,16 @@ int main() {
     do
     {
         printf("What do u want (X or O) : ");
-        
-        if (scanf(" %c", &choice) != 1)
+        int valid = scanf(" %c", &choice);
+
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+
+        if (valid != 1)
         {
-            while (getchar() != '\n');
             printf("invlid format!\n");
             choice = '\0';
         }else {
-            while (getchar() != '\n');
             if (choice != 'X' && choice != 'O') {
             printf("invalid choice \n");
         }   
@@ -183,6 +189,3 @@ int main() {
 
     return 0;
 }
-
-
-
