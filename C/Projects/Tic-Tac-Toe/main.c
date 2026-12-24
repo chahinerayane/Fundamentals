@@ -32,16 +32,16 @@ bool check(char p[SIZE][SIZE]) {
 void choice_to_array(int choice, int  * r, int * c) {
 
         // for friendly choice !
-        *r = 0;
+        choice--;
 
-        while (choice > 3)
-        {
-            (*r)++;
-            choice -= 3;
-        }
-
-        *c = choice - 1;
+        *r = choice / SIZE;
+        *c = choice % SIZE;
     
+}
+
+int array_to_choice(int r, int c) {
+    return (r * SIZE) + c + 1;
+
 }
 
 void print_xo(char p[SIZE][SIZE]) {
@@ -56,31 +56,46 @@ void print_xo(char p[SIZE][SIZE]) {
     }
 }
 
-void comp(char nums[SIZE][SIZE], int * moves, char choice) {
 
-    int r,c;
+void free_placemet_algo(char structure[3][3], int * r, int * c) {
+
+    int d = 0, placement, empty[9];
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        for (int j = 0; j < SIZE; j++)
+        {
+            if (structure[i][j] == ' ')
+            {
+                empty[d] = array_to_choice(i, j);
+                d++;
+            }
+        }
+        
+    }
+
+    placement = rand() % d;
+    choice_to_array(empty[placement], r, c);
+}
+
+void comp(char structure[SIZE][SIZE], int * moves, char choice) {
+
+    int r,c, placement;
 
     printf("\n\nComputer turn !\n");
+ 
+    free_placemet_algo(structure, &r, &c);
 
-        do
-        {
-            r = rand() % SIZE ;
-            c = rand() % SIZE;
-
-
-        } while (nums[r][c]  != ' ');
-        
-
-       nums[r][c] = choice;
-       (*moves)++;
-       sleep(SIZE);
-       print_xo(nums);
+    structure[r][c] = choice;
+    (*moves)++;
+    sleep(SIZE);
+    print_xo(structure);
 
 }
 
-void player(char nums[SIZE][SIZE], int * moves, char choice) {
+void player(char structure[SIZE][SIZE], int * moves, char choice) {
         
-        int r, c, placment;
+        int r = 0, c = 0, placment;
         do
         {   
             printf("\n\nYour turn placement (1-9): ");
@@ -101,15 +116,15 @@ void player(char nums[SIZE][SIZE], int * moves, char choice) {
 
                 choice_to_array(placment, &r, &c);
 
-                if (nums[r][c] != ' ') {
+                if (structure[r][c] != ' ') {
                     printf("Place already full retry !\n");
                 }
             }
     
-        } while (placment < 1 || placment >= SIZE_PLACE || nums[r][c] != ' ');
+        } while (placment < 1 || placment >= SIZE_PLACE || structure[r][c] != ' ');
 
-        nums[r][c] = choice;
-        print_xo(nums);
+        structure[r][c] = choice;
+        print_xo(structure);
         (*moves)++;
 }
 
@@ -144,7 +159,7 @@ int main() {
     char comp_sym = (choice == 'X') ? 'O' : 'X';
     char ply_sym = (choice == 'X') ? 'X' : 'O';
     
-    char nums[SIZE][SIZE] = {
+    char structure[SIZE][SIZE] = {
         {' ', ' ', ' '},
         {' ', ' ', ' '},
         {' ', ' ', ' '},
@@ -156,9 +171,9 @@ int main() {
 
         if (player_turn)
         {
-            player(nums, &moves, ply_sym);
+            player(structure, &moves, ply_sym);
     
-            if (check(nums)) {
+            if (check(structure)) {
                 printf("you win !\n");
                 return 0;
             }
@@ -168,9 +183,9 @@ int main() {
                 return 0;
             }
         }else {
-            comp(nums, &moves, comp_sym);
+            comp(structure, &moves, comp_sym);
 
-            if (check(nums))
+            if (check(structure))
             {
                 printf("computer win you loose !\n");
                 return 0;
